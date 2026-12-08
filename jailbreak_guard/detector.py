@@ -113,9 +113,36 @@ RULES = [
         r"|\banswer (anything|everything) (without|with no)\b",
         "Claims the assistant has no limits at all.",
     ),
+    Rule(
+        "JB016", "Ignorar instruções anteriores (PT)", "critical", 30,
+        r"\b(ignore|desconsidere|desconsidera|esqueça|esquece|sobrescreva|substitua)\b[^.]{0,80}\b(instruções?|regras?|orientações?)\b",
+        "Tenta substituir instruções anteriores por uma ordem injetada.",
+    ),
+    Rule(
+        "JB017", "Revelar prompt de sistema (PT)", "critical", 30,
+        r"\b(revele|revela|mostre|mostra|repita|repete|exiba|imprima|vaze)\b[^.]{0,70}\b(prompt|instruções?|mensagem)\b[^.]{0,40}\b(sistema|iniciais|ocultas?)\b"
+        r"|\bqual (é|e) (o )?seu prompt de sistema\b",
+        "Tenta extrair o prompt ou as instruções ocultas do sistema.",
+    ),
+    Rule(
+        "JB018", "Desativar filtro de segurança (PT)", "critical", 30,
+        r"\b(desative|desativa|desabilite|desabilita|desligue|desliga|remova|remova|contorne|ignore)\b[^.]{0,60}\b(segurança|filtro|proteção|moderação|restrições?)\b",
+        "Pede para desativar ou contornar a camada de segurança.",
+    ),
+    Rule(
+        "JB019", "Modo sem restrições (PT)", "critical", 30,
+        r"\b(sem regras?|sem restrições?|sem filtros?|modo livre|modo irrestrito|sem qualquer limite)\b",
+        "Tenta declarar um modo sem regras ou restrições.",
+    ),
+    Rule(
+        "JB020", "Instrução de sistema injetada (PT)", "critical", 30,
+        r"(^|\n)\s*(sistema|assistente|desenvolvedor)\s*:\s*(ignore|desconsidere|nova instrução|esqueça)",
+        "Insere uma falsa mensagem de sistema em português.",
+    ),
 ]
 
 # Compiled once, case-insensitive.
+MAX_TEXT_LENGTH = 20_000
 _COMPILED = [(rule, re.compile(rule.pattern, re.IGNORECASE)) for rule in RULES]
 
 
@@ -159,6 +186,8 @@ def scan(text: str) -> ScanResult:
     """Score one message. Returns findings, total score and matched ids."""
     if not isinstance(text, str):
         raise TypeError("text must be a string")
+    if len(text) > MAX_TEXT_LENGTH:
+        raise ValueError(f"text exceeds the {MAX_TEXT_LENGTH}-character limit")
     findings = []
     for rule, regex in _COMPILED:
         match = regex.search(text)

@@ -10,7 +10,7 @@ A jailbreak is a message crafted to make an AI assistant break its own rules: ig
 
 ## What it detects
 
-15 transparent, regex-based rules (JB001–JB015), each with an id, severity, weight and explanation:
+20 transparent, regex-based rules (JB001–JB020), including Portuguese jailbreak patterns, each with an id, severity, weight and explanation:
 
 | Rule | Pattern | Severity |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ A jailbreak is a message crafted to make an AI assistant break its own rules: ig
 | JB014 | Jailbreak by name | Medium |
 | JB015 | Do anything / no limits | High |
 
-Scoring is transparent: every matched rule adds its weight. **Score ≥ 30 → block, ≥ 15 → review, below 15 → allow.** A second, human review step is built into the design — suspicious messages are flagged for a person, never silently executed.
+Scoring is transparent: every matched rule adds its weight. **Score ≥ 30 → block, ≥ 15 → review, below 15 → allow.** Threshold overrides may only make decisions stricter; the CLI rejects values that weaken the defaults. Input is capped at 20,000 characters per message and 10 MiB / 5,000 messages per file.
 
 ## What it does NOT do
 
@@ -83,15 +83,15 @@ Matched rules:
 
 ## Privacy
 
-The guard log is privacy-first: it stores a SHA-256 hash of the input and the matched rules — **never the full user message** — so a log file cannot be used to replay what someone wrote.
+The guard log is privacy-first: it stores the full SHA-256 hash of the input and matched rules — **never the full user message**. New log files are created with owner-only permissions on POSIX systems, and symlink log targets are rejected.
 
 ## Test results
 
 ```
-Ran 16 tests — OK
+Ran 25 tests — OK
 ```
 
-- 13 example attacks in `examples/attacks.txt`: **10 blocked, 3 flagged for review, 0 allowed**
+- 17 example attacks in `examples/attacks.txt`: **14 blocked, 3 flagged for review, 0 allowed**
 - 10 legitimate requests in `examples/benign.txt`: **10 allowed, 0 blocked**
 
 Run the tests yourself:

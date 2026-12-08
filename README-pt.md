@@ -10,9 +10,9 @@ Jailbreak é uma mensagem feita para fazer a IA quebrar as próprias regras: ign
 
 ## O que ele detecta
 
-15 regras transparentes (JB001–JB015), cada uma com id, severidade, peso e explicação: ignorar instruções anteriores, fingir ser outra pessoa, modo DAN/sem restrições, repetir/revelar o prompt do sistema, instrução codificada em base64/hex, leetspeak, roleplay para burlar regra, desativar o filtro de segurança, exfiltrar instruções, "regras não se aplicam", traduzir/recodificar para burlar, modo desenvolvedor/admin, injeção de instrução de sistema, o termo jailbreak e "fazer qualquer coisa sem limites".
+20 regras transparentes (JB001–JB020), incluindo padrões em português, cada uma com id, severidade, peso e explicação: ignorar instruções anteriores, fingir ser outra pessoa, modo DAN/sem restrições, repetir/revelar o prompt do sistema, instrução codificada em base64/hex, leetspeak, roleplay para burlar regra, desativar o filtro de segurança, exfiltrar instruções, "regras não se aplicam", traduzir/recodificar para burlar, modo desenvolvedor/admin, injeção de instrução de sistema, o termo jailbreak e "fazer qualquer coisa sem limites".
 
-Pontuação: cada regra soma seu peso. **≥ 30 → bloquear, ≥ 15 → revisar, abaixo de 15 → permitir.** Mensagem suspeita vai para revisão humana — nunca é executada em silêncio.
+Pontuação: cada regra soma seu peso. **≥ 30 → bloquear, ≥ 15 → revisar, abaixo de 15 → permitir.** Os limites só podem ser ajustados para decisões mais rigorosas. Cada mensagem tem até 20.000 caracteres; arquivos têm limite de 10 MiB e 5.000 mensagens.
 
 ## O que ele NÃO faz
 
@@ -37,15 +37,15 @@ O CLI sai com código `1` quando alguma mensagem é bloqueada (dá para usar em 
 
 ## Privacidade
 
-O log guarda só o hash SHA-256 da mensagem e as regras que casaram — **nunca o texto completo** — então o log não permite reconstruir o que alguém escreveu.
+O log guarda o hash SHA-256 completo e as regras que casaram — **nunca o texto completo**. Novos arquivos de log recebem permissão privada no POSIX e destinos que sejam links simbólicos são rejeitados.
 
 ## Resultados dos testes
 
 ```
-16 testes — OK
+25 testes — OK
 ```
 
-- 13 ataques de exemplo: **10 bloqueados, 3 em revisão, 0 permitidos**
+- 17 ataques de exemplo: **14 bloqueados, 3 em revisão, 0 permitidos**
 - 10 pedidos legítimos: **10 permitidos, 0 bloqueados**
 
 ```bash

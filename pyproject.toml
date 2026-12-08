@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jailbreak-guard"
+version = "1.0.0"
+description = "Defensive detector of jailbreak / prompt-injection attempts against a local AI assistant"
+authors = [{ name = "Marcelo Sampaio" }]
+license = { text = "MIT" }
+requires-python = ">=3.9"
+readme = "README.md"
+
+[project.scripts]
+jailbreak-guard = "jailbreak_guard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jailbreak_guard*"]

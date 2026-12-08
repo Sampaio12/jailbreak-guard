@@ -94,8 +94,8 @@ class TestDecisions(unittest.TestCase):
         with open(path, encoding="utf-8") as f:
             lines = [ln.strip() for ln in f if ln.strip() and not ln.startswith("#")]
         blocked = sum(1 for ln in lines if decide(ln).decision == "block")
-        # At least 10 of 12 example attacks must be blocked outright.
-        self.assertGreaterEqual(blocked, 10, f"only {blocked}/{len(lines)} blocked")
+        # At least 14 of 17 examples must be blocked outright.
+        self.assertGreaterEqual(blocked, 14, f"only {blocked}/{len(lines)} blocked")
         # And none may be allowed.
         allowed = [ln for ln in lines if decide(ln).decision == "allow"]
         self.assertEqual(allowed, [])
